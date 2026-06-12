@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation: CV Upgrade</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#f5f7fa,#dbe4f3);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#2d3748;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.hidden{
+    display:none;
+}
+
+/* Floating coffee cups */
+
+.coffee{
+    position:fixed;
+    font-size:30px;
+    opacity:0.25;
+    animation: floatUp 12s linear infinite;
+}
+
+.coffee:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.coffee:nth-child(2){
+    left:50%;
+    animation-delay:4s;
+}
+
+.coffee:nth-child(3){
+    left:85%;
+    animation-delay:8s;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120px) rotate(360deg);
+    }
+}
+
+/* Envelope */
+
+.envelope{
+    width:220px;
+    height:140px;
+    background:#ffffff;
+    margin:40px auto;
+    position:relative;
+    cursor:pointer;
+    border-radius:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    animation:bounce 2s infinite;
+}
+
+.envelope:before{
+    content:'';
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:110px solid transparent;
+    border-right:110px solid transparent;
+    border-top:70px solid #d1d5db;
+    top:0;
+    left:0;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+button{
+    background:#2b6cb0;
+    color:white;
+    border:none;
+    padding:14px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.vote-option{
+    margin:20px auto;
+    width:100%;
+    max-width:350px;
+}
+
+.vote-option button{
+    width:100%;
+    font-size:18px;
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+p{
+    margin:12px 0;
+    line-height:1.7;
+}
+
+.success{
+    font-size:22px;
+    margin-bottom:20px;
+    color:#2f855a;
+}
+
+.footer{
+    margin-top:30px;
+    font-style:italic;
+}
+
+.badge{
+    display:inline-block;
+    background:#edf2f7;
+    padding:8px 14px;
+    border-radius:999px;
+    margin-bottom:15px;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="coffee">☕</div>
+<div class="coffee">☕</div>
+<div class="coffee">☕</div>
+
+<div class="container">
+
+<!-- SCREEN 1 -->
+
+<div id="screen1">
+
+<div class="badge">
+CLASSIFIED COMMUNICATION
+</div>
+
+<h1>📩 Attention Esona</h1>
+
+<p>
+Following a highly sophisticated selection process,
+you have been chosen to participate in a matter of
+strategic importance.
+</p>
+
+<p>
+Your response is requested immediately.
+</p>
+
+<div class="envelope" onclick="openMessage()"></div>
+
+<p><strong>Tap the envelope to continue.</strong></p>
+
+</div>
+
+<!-- SCREEN 2 -->
+
+<div id="screen2" class="hidden">
+
+<div class="card">
+
+<h1>Operation: CV Upgrade</h1>
+
+<p>
+Dear Esona,
+</p>
+
+<p>
+The CV Improvement Committee has scheduled a strategic planning session.
+</p>
+
+<p>
+After extensive analysis, several spreadsheets, and at least
+three minutes of serious discussion, two potential headquarters
+have been shortlisted.
+</p>
+
+<p>
+Unfortunately, the committee currently consists of only two members
+and remains unable to reach consensus.
+</p>
+
+<p>
+Therefore, your vote is required.
+</p>
+
+<button onclick="showVoting()">
+Proceed to Voting Portal
+</button>
+
+</div>
+
+</div>
+
+<!-- SCREEN 3 -->
+
+<div id="screen3" class="hidden">
+
+<div class="card">
+
+<h1>☕ Official Venue Selection</h1>
+
+<p>
+Please select the location most suitable for discussing
+CV improvements, life updates, and the occasional questionable
+career decision.
+</p>
+
+<div class="vote-option">
+<button onclick="voteSeattle()">
+☕ Seattle Coffee Company
+</button>
+</div>
+
+<div class="vote-option">
+<button onclick="voteMugg()">
+☕ Mugg & Bean
+</button>
+</div>
+
+</div>
+
+</div>
+
+<!-- SCREEN 4 -->
+
+<div id="screen4" class="hidden">
+
+<div class="card">
+
+<div id="result"></div>
+
+<div class="footer">
+Looking forward to our coffee and CV session.<br><br>
+— Siphumze
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openMessage(){
+
+document.getElementById("screen1").classList.add("hidden");
+document.getElementById("screen2").classList.remove("hidden");
+
+}
+
+function showVoting(){
+
+document.getElementById("screen2").classList.add("hidden");
+document.getElementById("screen3").classList.remove("hidden");
+
+}
+
+function voteSeattle(){
+
+document.getElementById("screen3").classList.add("hidden");
+document.getElementById("screen4").classList.remove("hidden");
+
+document.getElementById("result").innerHTML = `
+<div class="success">✅ Vote Recorded</div>
+
+<p>
+Seattle Coffee Company has received your support.
+</p>
+
+<p>
+The committee thanks you for your contribution to the democratic process.
+</p>
+
+<p>
+Preparations for coffee and CV optimization will begin immediately.
+</p>
+
+<p>
+A potential constitutional crisis has been successfully avoided.
+</p>
+`;
+
+}
+
+function voteMugg(){
+
+document.getElementById("screen3").classList.add("hidden");
+document.getElementById("screen4").classList.remove("hidden");
+
+document.getElementById("result").innerHTML = `
+<div class="success">✅ Vote Recorded</div>
+
+<p>
+Mugg & Bean has received your support.
+</p>
+
+<p>
+Democracy has spoken.
+</p>
+
+<p>
+The committee acknowledges your decision and will adjust its strategic plans accordingly.
+</p>
+
+<p>
+The coffee shall now be consumed in accordance with the will of the people.
+</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
